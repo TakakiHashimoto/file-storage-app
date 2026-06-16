@@ -1,0 +1,11 @@
+# dependen
+**/node_modules/
+**/.env
+**/.env.local
+**/.env.*.local
+**/dist/
+**/prisma/dev.db
+**/*.db
+**/*.db-journal
+.DS_Store
+.vscode/
