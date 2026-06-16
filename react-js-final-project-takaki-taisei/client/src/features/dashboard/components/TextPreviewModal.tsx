@@ -235,7 +235,7 @@ function TextPreviewModal({ onClose, file, breadCrumbs }: Props) {
               </h2>
             </div>
           </div>
-          <div className="flex items-center gap-sm">
+          <div className="flex items-center gap-sm overflow-auto">
             {file && (
               <>
                 <a
@@ -268,8 +268,8 @@ function TextPreviewModal({ onClose, file, breadCrumbs }: Props) {
             </button>
           </div>
         </div>
-        <div className="min-h-0 flex-1 flex overflow-hidden">
-          <div className="min-w-0 flex-1 bg-surface-container-low flex items-center justify-center overflow-auto p-lg">
+        <div className="min-h-0 flex-1 flex flex-col overflow-hidden md:flex-row">
+          <div className="min-h-0 min-w-0 flex-1 bg-surface-container-low flex items-center justify-center overflow-auto p-lg">
             {file && isImage && (
               <img
                 alt={file.name}
@@ -330,7 +330,7 @@ function TextPreviewModal({ onClose, file, breadCrumbs }: Props) {
             )}
           </div>
 
-          <aside className="w-80 overflow-y-auto bg-surface-container-lowest border-l border-outline-variant p-lg flex flex-col gap-xl">
+          <aside className="max-h-72 w-full shrink-0 overflow-y-auto bg-surface-container-lowest border-t border-outline-variant p-lg flex flex-col gap-xl md:max-h-none md:w-80 md:border-l md:border-t-0">
             <div>
               <h3 className="text-label-md font-bold text-on-surface uppercase tracking-wider mb-md">
                 File Details
