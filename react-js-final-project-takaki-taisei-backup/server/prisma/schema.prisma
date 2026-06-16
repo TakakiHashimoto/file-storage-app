@@ -1,0 +1,56 @@
+// Pseudo file system schema.
+// A single self-referential `Node` table models both folders and files.
+// SQLite does not support Prisma enums, so `type` is a string: "FILE" | "FOLDER".
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  username     String
+  email        String   @unique
+  passwordHash String
+  nodes        Node[]
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Node {
+  id       String  @id @default(cuid())
+  name     String
+  type     String // "FILE" | "FOLDER"
+  content  String? // text body — for text files (null for folders & binary files)
+  data     Bytes? // binary body — for uploaded files like PNG (null otherwise)
+  mimeType String? // MIME type, e.g. "image/png" or "text/plain"
+  size     Int? // byte size of the file body
+
+  ownerId String
+  owner   User   @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+
+  parentId String? // null only for each user's root folder
+
+  // Cloudinary file storage metadata.
+  storageProvider String? // "local" | "cloudinary"
+  publicId        String?
+  resourceType    String?
+  secureUrl       String?
+  bytes           Int?
+  format          String?
+
+  parent   Node?  @relation("NodeChildren", fields: [parentId], references: [id], onDelete: Cascade)
+  children Node[] @relation("NodeChildren")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // No two siblings may share a name inside the same folder.
+  @@unique([ownerId, parentId, name])
+  @@index([parentId])
+  @@index([ownerId])
+}
